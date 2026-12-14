@@ -1,0 +1,20 @@
+name: Build C++ Runtime
+on:
+  push:
+    branches: [main]
+    paths: ['engine/**', '.github/workflows/build-engine.yml']
+  workflow_dispatch:
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lukka/get-cmake@latest
+      - name: Configure
+        run: cmake -S engine -B build -A x64
+      - name: Build
+        run: cmake --build build --config Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rockui-windows-x64
+          path: build/Release/rockui.exe
