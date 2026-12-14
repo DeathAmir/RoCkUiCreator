@@ -1,5 +1,6 @@
 #include "rockui/renderer.hpp"
 #include <windows.h>
+#include <shellapi.h>
 #include <filesystem>
 static Renderer renderer;
 static LRESULT CALLBACK Proc(HWND h,UINT m,WPARAM w,LPARAM l){
